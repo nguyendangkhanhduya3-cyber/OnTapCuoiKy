@@ -1,0 +1,20 @@
+services:
+  java:
+    build: .
+    ports:
+      - "127.0.0.1:8083:8080"
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: "123456"
+      MYSQL_DATABASE: ontap
+      MYSQL_USER: duy
+      MYSQL_PASSWORD: "123456"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
