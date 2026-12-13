@@ -1,0 +1,45 @@
+name: Deploy Website
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Lay code
+        uses: actions/checkout@v6
+
+      - name: Cai Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Chay va kiem tra website
+        run: |
+          mkdir public
+          node node-app/server.js &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://localhost:3000 -o public/index.html
+          grep "Khanh Duy" public/index.html
+
+      - name: Cau hinh Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4 
